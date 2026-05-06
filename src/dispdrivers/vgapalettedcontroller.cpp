@@ -264,7 +264,7 @@ bool VGAPalettedController::createPalette(uint16_t paletteId)
     return false;
   }
   if (m_signalMaps.find(paletteId) == m_signalMaps.end()) {
-    m_signalMaps[paletteId] = heap_caps_malloc(m_signalTableSize, MALLOC_CAP_8BIT | MALLOC_CAP_INTERNAL);
+    m_signalMaps[paletteId] = heap_caps_malloc(m_signalTableSize, MALLOC_CAP_8BIT);
     if (!m_signalMaps[paletteId]) {
       m_signalMaps.erase(paletteId);
       // create failed
